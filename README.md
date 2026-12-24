@@ -4,7 +4,7 @@
 
 路由器型号：
 
-     wr30u / JCG Q30 / x60 new / uax3000e / clx s20l / clx s20p
+     wr30u / JCG Q30 / x60 new / uax3000e / clx s20l / clx s20p / aigo ags21 / Bananapi BPI-R3 Mini
 
 说明：
      
@@ -13,6 +13,9 @@
      默认地址：192.168.30.1  密码：无，直接回车。
 
 H大源码网址: https://github.com/hanwckf/immortalwrt-mt798x
+
+BPI-R3 Mini 官方 24.10 源码：https://github.com/immortalwrt/immortalwrt （openwrt-24.10 分支）
+对应 Workflow：official-24.10-bananapi-r3-mini，使用官方 MT76 Wi-Fi，包含 18 个可选插件模块，不包含 openlist2。
 
 237大佬源码网址: https://github.com/padavanonly/immortalwrt-mt798x-24.10
 
