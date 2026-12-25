@@ -470,10 +470,22 @@ jobs:
     # =========================================================
     - name: Organize files
       id: organize
-      if: env.UPLOAD_FIRMWARE == 'true' && !cancelled()
+      if: steps.compile.outputs.status == 'success' && env.UPLOAD_FIRMWARE == 'true'
       run: |
         cd openwrt/bin/targets/*/*
         rm -rf packages
+        # 只发布 R3 Mini 镜像和通用元数据，不混入其他 MT798x 板卡的 BL2。
+        find . -maxdepth 1 -type f \
+          ! -name '*bananapi_bpi-r3-mini*' \
+          ! -name '*profiles.json' \
+          ! -name 'config.buildinfo' \
+          ! -name 'feeds.buildinfo' \
+          ! -name 'version.buildinfo' \
+          ! -name 'sha256sums' -delete
+        if ! find . -maxdepth 1 -type f -name '*bpi-r3-mini-squashfs-sysupgrade.itb' | grep -q .; then
+          echo "::error::R3 Mini sysupgrade image is missing; refusing to publish"
+          exit 1
+        fi
         echo "FIRMWARE=$PWD" >> "$GITHUB_ENV"
         echo "status=success" >> "$GITHUB_OUTPUT"
 
@@ -489,7 +501,7 @@ jobs:
     # =========================================================
     - name: Generate release tag
       id: tag
-      if: env.UPLOAD_RELEASE == 'true' && !cancelled()
+      if: steps.organize.outputs.status == 'success' && env.UPLOAD_RELEASE == 'true'
       run: |
         AUTHOR=$(echo "${{ env.REPO_URL }}" | cut -d'/' -f4)
         DEVICE_NAME="${{ env.DEVICE_NAME }}"
@@ -559,7 +571,7 @@ jobs:
     # =========================================================
     - name: Remove old releases
       uses: dev-drprasad/delete-older-releases@v0.3.4
-      if: env.UPLOAD_RELEASE == 'true' && !cancelled()
+      if: steps.tag.outputs.status == 'success'
       with:
         keep_latest: 10
         delete_tags: true

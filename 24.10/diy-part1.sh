@@ -59,8 +59,9 @@ find ./ | grep Makefile | grep mosdns | xargs rm -f
 git clone https://github.com/sbwml/luci-app-mosdns -b v5 package/custom/mosdns
 git clone https://github.com/sbwml/v2ray-geodata package/custom/v2ray-geodata
 
+# 升级 Go；当前 Xray-core 26.11.x 要求 Go >= 1.27。
 rm -rf feeds/packages/lang/golang
-git clone https://github.com/sbwml/packages_lang_golang -b 26.x feeds/packages/lang/golang
+git clone https://github.com/sbwml/packages_lang_golang -b 27.x feeds/packages/lang/golang
 
 # 升级替换 smartdns
 WORKINGDIR="`pwd`/feeds/packages/net/smartdns"
