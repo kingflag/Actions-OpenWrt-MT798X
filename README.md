@@ -17,6 +17,8 @@ H大源码网址: https://github.com/hanwckf/immortalwrt-mt798x
 BPI-R3 Mini 官方 24.10 源码：https://github.com/immortalwrt/immortalwrt （openwrt-24.10 分支）
 对应 Workflow：official-24.10-bananapi-r3-mini，使用官方 MT76 Wi-Fi，包含 18 个可选插件模块，不包含 openlist2。
 
+BPI-R3 Mini iStore 风格 24.10：来源同上 Yuzhii0718（openwrt-24.10-6.6），对应 Workflow：istore-bananapi-r3-mini，集成 Quickstart/iStore 界面、Argon/Aurora、Docker 与 Diskman；与官方 MT76 的 official-24.10-bananapi-r3-mini 相互独立。
+
 237大佬源码网址: https://github.com/padavanonly/immortalwrt-mt798x-24.10
 
 dailook大佬源码网址: https://github.com/dailook/immortalwrt-mt798x-6.6
